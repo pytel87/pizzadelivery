@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  /* White "printed menu" theme. Brand colours sampled from the restaurant's printed menu. */
+  --bg: #ffffff;
+  --surface: #f7f5f2;
+  --surface-2: #eeeae4;
+  --line: #e3ddd5;
+  --fg: #141414;
+  --muted: #69625b;
+  --accent: #bd1620;
+  --accent-hover: #e30514;
+  --accent-fg: #ffffff;
+  --ok: #00963f;
+  --warn: #b86e00;
+  --menu-red: #bd1620;
+  --menu-green: #00963f;
+  --menu-orange: #f8b133;
+  --menu-blue: #0087c9;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-menu-red: var(--menu-red);
+  --color-menu-green: var(--menu-green);
+  --color-menu-orange: var(--menu-orange);
+  --color-menu-blue: var(--menu-blue);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-oswald);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Category anchors land below the sticky header + category bar. */
+[data-anchor] {
+  scroll-margin-top: 9.5rem;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-fg hover:bg-accent-hover;
+}
+@utility btn-ghost {
+  @apply btn border border-line text-fg hover:border-fg;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted;
+}
+/* Dropdowns: own chevron with proper inset instead of the browser's arrow hugging the border. */
+select.input {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2369625b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1.1rem;
+}
+
+@utility label {
+  @apply mb-1 block text-sm font-medium text-muted;
+}
+@utility display {
+  @apply font-display font-medium tracking-wide uppercase;
+}
+
+/* Parallax via scroll-driven animations: no JS, off for reduced motion,
+   and browsers without support simply show a static photo. */
+@keyframes parallax-hero {
+  to {
+    transform: translateY(30%);
+  }
+}
+@keyframes parallax-band {
+  from {
+    transform: translateY(-9%);
+  }
+  to {
+    transform: translateY(9%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .parallax-hero {
+      animation: parallax-hero linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .parallax-band {
+      animation: parallax-band linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}

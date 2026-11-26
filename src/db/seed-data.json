@@ -1,0 +1,1055 @@
+[
+  {
+    "name": "Týdenní jídla",
+    "slug": "tydenni-jidla",
+    "description": "Speciality, které se mění každý týden.",
+    "products": [
+      {
+        "name": "Pipi burger",
+        "number": null,
+        "description": "Bulka, domácí tatarka, ledový salát, 150g kuřecí steak a rajče",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/pipi-burger.jpg",
+        "variants": [
+          {
+            "name": "Samostatně",
+            "price": 199
+          },
+          {
+            "name": "V menu",
+            "price": 289
+          }
+        ]
+      },
+      {
+        "name": "Club sandwich",
+        "number": null,
+        "description": "Toustový chléb, majolka, ledový salát, rajče, 150g kuřecí steak slanina a vejce",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/club-sandwich.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 199
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pizzy",
+    "slug": "pizzy",
+    "description": "Průměr 23/34 cm",
+    "products": [
+      {
+        "name": "Margherita",
+        "number": 1,
+        "description": "Rajčatová omáčka, mozzarella, čerstvá bazalka",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/margherita.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 139
+          },
+          {
+            "name": "34 cm",
+            "price": 199
+          }
+        ]
+      },
+      {
+        "name": "Šunková",
+        "number": 2,
+        "description": "Rajčatová omáčka, sýr, šunka",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/sunkova.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 139
+          },
+          {
+            "name": "34 cm",
+            "price": 199
+          }
+        ]
+      },
+      {
+        "name": "Hawai",
+        "number": 3,
+        "description": "Rajčatová omáčka, sýr, šunka, ananas",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/hawai.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 139
+          },
+          {
+            "name": "34 cm",
+            "price": 199
+          }
+        ]
+      },
+      {
+        "name": "Vegetarián",
+        "number": 4,
+        "description": "Rajčatová omáčka,sýr, žampiony, kukuřice, paprika, pórek, rajče",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/vegetarian.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 139
+          },
+          {
+            "name": "34 cm",
+            "price": 199
+          }
+        ]
+      },
+      {
+        "name": "Sýrová",
+        "number": 5,
+        "description": "Smetanový základ, sýr, balkán, hermelín, mozzarella",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/syrova.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Inferno",
+        "number": 6,
+        "description": "Grilovací omáčka, sýr, salám, žampiony, feferonky, paprika, cibule",
+        "spicy": 3,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/inferno.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Neptun",
+        "number": 7,
+        "description": "Rajčatová omáčka, sýr, treska ala losos, cibule, zakysaná smetana, oregano",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/neptun.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Don Corleone",
+        "number": 8,
+        "description": "Rajčatová omáčka, sýr, grilované kuře, kukuřice, špenát, niva",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/don-corleone.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Kuře gril",
+        "number": 9,
+        "description": "Grilovací omáčka, sýr, grilované kuře, žampiony, paprika, cibule",
+        "spicy": 1,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/kure-gril.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Pampeliška",
+        "number": 10,
+        "description": "Rajčatová omáčka, sýr, salám, šunka, žampiony, ananas",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/pampeliska.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Salámová",
+        "number": 11,
+        "description": "Grilovací omáčka, sýr, salám, paprikáš",
+        "spicy": 2,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/salamova.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Překvápko",
+        "number": 12,
+        "description": "Česnekové máslo, sýr, grilované kuře, pórek, čerstvá bazalka",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/prekvapko.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Beruška",
+        "number": 13,
+        "description": "Rajčatová omáčka, sýr, šunka, hermelín, brusinky",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/beruska.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      },
+      {
+        "name": "Slaninka",
+        "number": 14,
+        "description": "Grilovací omáčka, chedar, extra porce slaniny, klobása",
+        "spicy": 1,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/slaninka.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 179
+          },
+          {
+            "name": "34 cm",
+            "price": 259
+          }
+        ]
+      },
+      {
+        "name": "Klasik",
+        "number": 15,
+        "description": "Rajčatová omáčka, sýr, salám, šunka, paprika, klobása, č. olivy, cibule",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/klasik.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 179
+          },
+          {
+            "name": "34 cm",
+            "price": 259
+          }
+        ]
+      },
+      {
+        "name": "Masopust",
+        "number": 16,
+        "description": "Grilovací omáčka, sýr, salám, šunka, slanina, klobása",
+        "spicy": 2,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/masopust.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 179
+          },
+          {
+            "name": "34 cm",
+            "price": 259
+          }
+        ]
+      },
+      {
+        "name": "Mexikán",
+        "number": 17,
+        "description": "Grilovací omáčka, sýr, paprikáš, feferonky, kukuřice, slanina",
+        "spicy": 3,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/mexikan.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 179
+          },
+          {
+            "name": "34 cm",
+            "price": 259
+          }
+        ]
+      },
+      {
+        "name": "Schwarzwaldská",
+        "number": 18,
+        "description": "Rajčatová omáčka, sýr, schwarzwaldská šunka, žampiony, sušená rajčata v olivovém oleji, jarní cibulka, sýr grana padano",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/schwarzwaldska.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 179
+          },
+          {
+            "name": "34 cm",
+            "price": 259
+          }
+        ]
+      },
+      {
+        "name": "Delivery",
+        "number": 19,
+        "description": "BBQ omáčka, sýr, trhané vepřové, karamelizovaná cibulka",
+        "spicy": 2,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/delivery.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 179
+          },
+          {
+            "name": "34 cm",
+            "price": 259
+          }
+        ]
+      },
+      {
+        "name": "Chedarovka",
+        "number": 20,
+        "description": "Grilovací omáčka, chedar, červená cibule, kukuřice, slanina a klobása",
+        "spicy": 1,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/chedarovka.jpg",
+        "variants": [
+          {
+            "name": "23 cm",
+            "price": 159
+          },
+          {
+            "name": "34 cm",
+            "price": 229
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Zapékané noky",
+    "slug": "zapekane-noky",
+    "description": null,
+    "products": [
+      {
+        "name": "Kuřecí noky",
+        "number": null,
+        "description": "Noky, sýr, smetana, grilované kuře, balkán, kukuřice, pórek, mozzarella",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/kureci-noky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 169
+          }
+        ]
+      },
+      {
+        "name": "Špenátové noky",
+        "number": null,
+        "description": "Noky, sýr, smetana, balkán, špenát, česnek, mozzarella",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/spenatove-noky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 159
+          }
+        ]
+      },
+      {
+        "name": "Sýrové noky",
+        "number": null,
+        "description": "Noky, sýr, smetana, balkán, niva, mozzarella",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/syrove-noky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 169
+          }
+        ]
+      },
+      {
+        "name": "Slaninové noky",
+        "number": null,
+        "description": "Noky, sýr, grilovací omáčka, slanina, cibule, mozarella",
+        "spicy": 2,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/slaninove-noky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 169
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Burgery",
+    "slug": "burgery",
+    "description": "Samostatně / v menu – burger, domácí hranolky s omáčkou a limča v plechu",
+    "products": [
+      {
+        "name": "Cheese burger",
+        "number": null,
+        "description": "Bulka, tatarská omáčka, ledový salát, rajče, 150g mletého hovězího, 3*chedar, slanina, kyselá okurka",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/cheese-burger.jpg",
+        "variants": [
+          {
+            "name": "Samostatně",
+            "price": 209
+          },
+          {
+            "name": "V menu",
+            "price": 299
+          }
+        ]
+      },
+      {
+        "name": "Bacon burger",
+        "number": null,
+        "description": "Bulka, slaninová majonéza, ledový salát, 150g mletého hovězího, chedar, 3*slanina, karamelizovaná cibulka",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/bacon-burger.jpg",
+        "variants": [
+          {
+            "name": "Samostatně",
+            "price": 209
+          },
+          {
+            "name": "V menu",
+            "price": 299
+          }
+        ]
+      },
+      {
+        "name": "Vidlák burger",
+        "number": null,
+        "description": "Bulka, slaninová majonéza, červená cibule, 150g mletého hovězího, 2*slanina, volské oko, klobása",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/vidlak-burger.jpg",
+        "variants": [
+          {
+            "name": "Samostatně",
+            "price": 209
+          },
+          {
+            "name": "V menu",
+            "price": 299
+          }
+        ]
+      },
+      {
+        "name": "Burger s trhaným",
+        "number": null,
+        "description": "Bulka, BBQ omáčka, trhané vepřové, 2*chedar, niva, karamelizovaná cibulka, kyselá okurka",
+        "spicy": 2,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/burger-s-trhanym.jpg",
+        "variants": [
+          {
+            "name": "Samostatně",
+            "price": 209
+          },
+          {
+            "name": "V menu",
+            "price": 299
+          }
+        ]
+      },
+      {
+        "name": "Smažák burger",
+        "number": null,
+        "description": "Bulka, tatarská omáčka, polníček, 150g smaženého sýru",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/smazak-burger.jpg",
+        "variants": [
+          {
+            "name": "Samostatně",
+            "price": 159
+          },
+          {
+            "name": "V menu",
+            "price": 249
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hlavní jídla",
+    "slug": "hlavni-jidla",
+    "description": null,
+    "products": [
+      {
+        "name": "Kuřecí steak se salátkem",
+        "number": null,
+        "description": "150g grilovaného kuřecího prsíčka, cherry rajčata, ledový salát, polníček, dresink",
+        "spicy": 0,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/kureci-steak-se-salatkem.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 189
+          }
+        ]
+      },
+      {
+        "name": "Caesar salát",
+        "number": null,
+        "description": "150g grilovaných kuřecích prsou, římský salát, caesar zálivka, krutony, sýr grana padano",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/caesar-salat.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 189
+          }
+        ]
+      },
+      {
+        "name": "Krkovice s hranolky",
+        "number": null,
+        "description": "200g grilované krkovice, omáčka s pepřem, domácí hranolky, tatarská omáčka",
+        "spicy": 0,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/krkovice-s-hranolky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 189
+          }
+        ]
+      },
+      {
+        "name": "Trhané s hranolky",
+        "number": null,
+        "description": "150g trhaného vepřového, chedar, BBQ omáčka, domácí hranolky, tatarská omáčka",
+        "spicy": 2,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/trhane-s-hranolky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 189
+          }
+        ]
+      },
+      {
+        "name": "Smažák s hranolky",
+        "number": null,
+        "description": "150g smaženého sýru, domácí hranolky, tatarská omáčka",
+        "spicy": 0,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/smazak-s-hranolky.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 159
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Svačinky",
+    "slug": "svacinky",
+    "description": null,
+    "products": [
+      {
+        "name": "Garlic pizza bread",
+        "number": null,
+        "description": "pizza těsto, česnekové máslo, sýr grana padano",
+        "spicy": 0,
+        "allergens": "1,2,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/garlic-pizza-bread.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 79
+          }
+        ]
+      },
+      {
+        "name": "Čerstvé domácí brambůrky",
+        "number": null,
+        "description": "Doporučujeme s česnekovou omáčkou",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/cerstve-domaci-bramburky.jpg",
+        "variants": [
+          {
+            "name": "Česnek",
+            "price": 79
+          },
+          {
+            "name": "Paprika",
+            "price": 79
+          },
+          {
+            "name": "Sůl",
+            "price": 79
+          }
+        ]
+      },
+      {
+        "name": "Nakládaný hermelín",
+        "number": null,
+        "description": "Nakládaný hermelín s cibulí, feferonkami a rozpečeným chlebem",
+        "spicy": 0,
+        "allergens": "1,3,4,5,6,7,8,9,10,11",
+        "ageRestricted": false,
+        "imageUrl": "/menu/nakladany-hermelin.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 99
+          }
+        ]
+      },
+      {
+        "name": "Domácí uzené",
+        "number": null,
+        "description": "250g uzené krkovice, hořčice, křen, okurky a chléb",
+        "spicy": 0,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/domaci-uzene.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 189
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Domácí omáčky",
+    "slug": "domaci-omacky",
+    "description": null,
+    "products": [
+      {
+        "name": "BBQ",
+        "number": null,
+        "description": "",
+        "spicy": 2,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/bbq.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Česneková",
+        "number": null,
+        "description": "",
+        "spicy": 1,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/cesnekova.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Chedarová",
+        "number": null,
+        "description": "",
+        "spicy": 0,
+        "allergens": "7",
+        "ageRestricted": false,
+        "imageUrl": null,
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Grilovací",
+        "number": null,
+        "description": "",
+        "spicy": 2,
+        "allergens": "1,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/grilovaci.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Slaninová majonéza",
+        "number": null,
+        "description": "",
+        "spicy": 0,
+        "allergens": "1,3,5,6,7,8,9,10,11",
+        "ageRestricted": false,
+        "imageUrl": "/menu/slaninova-majoneza.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Rajčatová",
+        "number": null,
+        "description": "",
+        "spicy": 0,
+        "allergens": "1,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/rajcatova.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Tatarská",
+        "number": null,
+        "description": "",
+        "spicy": 0,
+        "allergens": "1,3,5,6,7,8,9,10,11,12",
+        "ageRestricted": false,
+        "imageUrl": "/menu/tatarska.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pití",
+    "slug": "piti",
+    "description": null,
+    "products": [
+      {
+        "name": "Coca-Cola",
+        "number": null,
+        "description": "plech 0,33 l",
+        "spicy": 0,
+        "allergens": "",
+        "ageRestricted": false,
+        "imageUrl": "/menu/coca-cola.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Coca-Cola Zero",
+        "number": null,
+        "description": "plech 0,33 l",
+        "spicy": 0,
+        "allergens": "",
+        "ageRestricted": false,
+        "imageUrl": "/menu/coca-cola-zero.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Fanta",
+        "number": null,
+        "description": "plech 0,33 l",
+        "spicy": 0,
+        "allergens": "",
+        "ageRestricted": false,
+        "imageUrl": "/menu/fanta.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Sprite",
+        "number": null,
+        "description": "plech 0,33 l",
+        "spicy": 0,
+        "allergens": "",
+        "ageRestricted": false,
+        "imageUrl": "/menu/sprite.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Frizzante bílé",
+        "number": null,
+        "description": "plech 0,2 l",
+        "spicy": 0,
+        "allergens": "12",
+        "ageRestricted": true,
+        "imageUrl": "/menu/frizzante-bile.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Frizzante růžové",
+        "number": null,
+        "description": "plech 0,2 l",
+        "spicy": 0,
+        "allergens": "12",
+        "ageRestricted": true,
+        "imageUrl": "/menu/frizzante-ruzove.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Bakalář za studena chmelený nealko",
+        "number": null,
+        "description": "plech 0,5 l",
+        "spicy": 0,
+        "allergens": "1",
+        "ageRestricted": false,
+        "imageUrl": "/menu/bakalar-za-studena-chmeleny-nealko.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Bakalář za studena chmelený",
+        "number": null,
+        "description": "plech 0,5 l",
+        "spicy": 0,
+        "allergens": "1",
+        "ageRestricted": true,
+        "imageUrl": "/menu/bakalar-za-studena-chmeleny.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 45
+          }
+        ]
+      },
+      {
+        "name": "Red Bull",
+        "number": null,
+        "description": "plech 0,25 l",
+        "spicy": 0,
+        "allergens": "",
+        "ageRestricted": false,
+        "imageUrl": "/menu/red-bull.jpg",
+        "variants": [
+          {
+            "name": "",
+            "price": 59
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ingredience navíc",
+    "slug": "ingredience-navic",
+    "description": "Do poznámky k objednávce napište, kterou ingredienci a ke kterému jídlu chcete přidat.",
+    "products": [
+      {
+        "name": "Sýr / uzenina navíc",
+        "number": null,
+        "description": "Extra porce sýra nebo uzeniny.",
+        "spicy": 0,
+        "allergens": "7",
+        "ageRestricted": false,
+        "imageUrl": null,
+        "variants": [
+          {
+            "name": "Malá pizza / noky",
+            "price": 20
+          },
+          {
+            "name": "Velká pizza / burger",
+            "price": 25
+          }
+        ]
+      },
+      {
+        "name": "Ovoce / zelenina navíc",
+        "number": null,
+        "description": "Extra porce ovoce nebo zeleniny.",
+        "spicy": 0,
+        "allergens": "",
+        "ageRestricted": false,
+        "imageUrl": null,
+        "variants": [
+          {
+            "name": "Malá pizza / noky",
+            "price": 15
+          },
+          {
+            "name": "Velká pizza / burger",
+            "price": 20
+          }
+        ]
+      }
+    ]
+  }
+]
