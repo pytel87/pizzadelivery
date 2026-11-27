@@ -3,6 +3,7 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
 import {
@@ -17,6 +18,7 @@ import {
 } from "@/db/schema";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { deleteImage, uploadImage } from "@/lib/blob";
+import { sendOrderDeclinedEmail } from "@/lib/email";
 import { geocodeAddress } from "@/lib/geocode";
 import { parseEmailList, parseSettings, SETTINGS_KEY, siteSettingsSchema } from "@/lib/settings";
 import { SITE_TAG } from "@/lib/site-data";
@@ -68,33 +70,39 @@ export async function logout() {
 
 // --- Orders -----------------------------------------------------------------
 
-export async function acceptOrder(id: number, etaMinutes: number) {
+export async function acceptOrder(id: number) {
   await requireAdmin();
   await db
     .update(orders)
-    .set({ status: "accepted", etaMinutes: Math.max(0, Math.min(etaMinutes, 600)), acceptedAt: new Date() })
+    .set({ status: "accepted", acceptedAt: new Date() })
     .where(and(eq(orders.id, id), eq(orders.status, "new")));
 }
 
-export async function completeOrder(id: number) {
+export async function declineOrder(id: number, reason: string) {
   await requireAdmin();
-  await db
+  const [declined] = await db
     .update(orders)
-    .set({ status: "completed", completedAt: new Date() })
-    .where(and(eq(orders.id, id), inArray(orders.status, ["new", "accepted"])));
+    .set({ status: "cancelled", cancelReason: reason.trim().slice(0, 300) || null, completedAt: new Date() })
+    .where(and(eq(orders.id, id), eq(orders.status, "new")))
+    .returning({ id: orders.id });
+  // The customer learns about it by e-mail (sent after the response).
+  if (declined) after(() => sendOrderDeclinedEmail(id));
 }
 
 export async function cancelOrder(id: number, reason: string) {
   await requireAdmin();
-  await db
+  const [cancelled] = await db
     .update(orders)
     .set({ status: "cancelled", cancelReason: reason.trim().slice(0, 300) || null, completedAt: new Date() })
-    .where(eq(orders.id, id));
+    .where(and(eq(orders.id, id), inArray(orders.status, ["accepted", "completed"])))
+    .returning({ id: orders.id });
+  if (cancelled) after(() => sendOrderDeclinedEmail(id));
 }
 
-export async function reopenOrder(id: number) {
+// Permanent; meant for test or spam orders. No e-mail is sent.
+export async function deleteOrder(id: number) {
   await requireAdmin();
-  await db.update(orders).set({ status: "accepted", completedAt: null, cancelReason: null }).where(eq(orders.id, id));
+  await db.delete(orders).where(eq(orders.id, id));
 }
 
 // --- Products ---------------------------------------------------------------

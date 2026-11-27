@@ -14,7 +14,6 @@ export default async function OrdersPage() {
       initialOrders={orders}
       orderingEnabled={settings.orderingEnabled}
       pauseMessage={settings.pauseMessage}
-      defaultEta={settings.defaultEtaMinutes}
     />
   );
 }

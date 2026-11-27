@@ -5,11 +5,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { db } from "@/db";
 import { orderItems, orders } from "@/db/schema";
-import { formatPrice, formatTime, telHref } from "@/lib/format";
+import { formatPrice, telHref } from "@/lib/format";
 import { getSiteData } from "@/lib/site-data";
-import { AutoRefresh } from "./auto-refresh";
 
-export const metadata: Metadata = { title: "Stav objednávky", robots: { index: false } };
+export const metadata: Metadata = { title: "Objednávka", robots: { index: false } };
 
 export default function OrderPage({ params }: PageProps<"/objednavka/[id]">) {
   return (
@@ -31,41 +30,37 @@ async function OrderDetails({ params }: Pick<PageProps<"/objednavka/[id]">, "par
     getSiteData(),
   ]);
 
-  const readyAt =
-    order.acceptedAt && order.etaMinutes ? new Date(order.acceptedAt.getTime() + order.etaMinutes * 60_000) : null;
   const delivery = order.method === "delivery";
-
-  const headline = {
-    new: { title: "Objednávka odeslána", text: "Čekáme, až ji v kuchyni potvrdí. Stránka se sama obnoví.", tone: "text-warn" },
-    accepted: {
-      title: "Objednávka přijata",
-      text: order.requestedTime
-        ? `${delivery ? "Doručíme" : "Připravíme"} na ${order.requestedTime}.`
-        : readyAt
-          ? `${delivery ? "Doručíme" : "Bude připraveno"} přibližně v ${formatTime(readyAt)}.`
-          : "Už na ní pracujeme.",
-      tone: "text-ok",
-    },
-    completed: { title: "Hotovo", text: "Dobrou chuť! Děkujeme za objednávku.", tone: "text-ok" },
-    cancelled: {
-      title: "Objednávka zrušena",
-      text: order.cancelReason || "Objednávku jsme bohužel nemohli přijmout. Pro více informací nám zavolejte.",
-      tone: "text-accent",
-    },
-  }[order.status];
+  const cancelled = order.status === "cancelled";
+  // A plain thank-you page: the customer does not wait for the kitchen here.
+  // Only a declined order says so, because the customer may come back from the e-mail link.
+  const when = order.requestedTime
+    ? `${delivery ? "Doručíme" : "Připravíme"} na ${order.requestedTime}.`
+    : delivery
+      ? `Obvykle doručujeme do ${settings.defaultEtaMinutes} minut.`
+      : `Obvykle bývá připraveno do ${settings.defaultEtaMinutes} minut.`;
+  const headline = cancelled
+    ? {
+        title: order.acceptedAt ? "Objednávka zrušena" : "Objednávku nemůžeme přijmout",
+        text: order.cancelReason || "Je nám líto, objednávku tentokrát nemůžeme přijmout. Pro více informací nám zavolejte.",
+        tone: "text-accent",
+      }
+    : { title: "Děkujeme za objednávku!", text: `Objednávku jsme přijali. ${when}`, tone: "text-ok" };
 
   return (
     <div className="space-y-6">
-      {(order.status === "new" || order.status === "accepted") && <AutoRefresh seconds={15} />}
       <div className="rounded-2xl border border-line bg-surface p-6 text-center sm:p-8">
-        <p className="text-sm text-muted">Objednávka č. {order.id}</p>
-        <h1 className={`display mt-2 text-5xl ${headline.tone}`}>{headline.title}</h1>
+        <h1 className={`display text-5xl ${headline.tone}`}>{headline.title}</h1>
         <p className="mt-3 text-lg">{headline.text}</p>
+        {!cancelled && order.email && (
+          <p className="mt-1 text-sm text-muted">Potvrzení se všemi údaji jsme poslali na {order.email}.</p>
+        )}
         <p className="mt-4 text-sm text-muted">
-          Máte dotaz nebo změnu? Volejte{" "}
+          Máte dotaz nebo změnu? Zavolejte na{" "}
           <a href={telHref(settings.phone)} className="font-semibold text-fg underline">
             {settings.phone}
-          </a>
+          </a>{" "}
+          a uveďte číslo objednávky <strong className="text-fg">{order.id}</strong>.
         </p>
       </div>
 

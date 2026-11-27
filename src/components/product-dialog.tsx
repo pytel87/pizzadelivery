@@ -46,11 +46,19 @@ export function ProductDialog({
       className="m-auto max-h-[92dvh] overscroll-none outline-none w-[min(34rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-white p-0 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       <div className="max-h-[92dvh] overflow-y-auto overscroll-none outline-none">
-        <div className="relative aspect-square max-h-[45dvh] w-full bg-black">
+        {/* The photo keeps its own aspect ratio (no letterbox bars); very tall ones are cropped to fit the screen. */}
+        <div className="relative w-full bg-black">
           {product.imageUrl ? (
-            <Image src={product.imageUrl} alt={product.name} fill sizes="(min-width: 640px) 34rem, 100vw" className="object-contain" />
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              width={0}
+              height={0}
+              sizes="(min-width: 640px) 34rem, 100vw"
+              className="block h-auto max-h-[55dvh] w-full object-cover"
+            />
           ) : (
-            <div className="grid size-full place-items-center text-6xl">🍕</div>
+            <div className="grid aspect-[4/3] w-full place-items-center text-6xl">🍕</div>
           )}
           <button
             type="button"

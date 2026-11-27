@@ -13,7 +13,6 @@ export function OrdersBoard(props: {
   initialOrders: DashboardOrder[];
   orderingEnabled: boolean;
   pauseMessage: string;
-  defaultEta: number;
 }) {
   const router = useRouter();
   const [orders, setOrders] = useState(props.initialOrders);
@@ -105,12 +104,13 @@ export function OrdersBoard(props: {
     });
   }
 
+  const isAccepted = (o: DashboardOrder) => o.status === "accepted" || o.status === "completed";
   const columns = [
-    { key: "new", title: "Nové", items: orders.filter((o) => o.status === "new") },
-    { key: "accepted", title: "V přípravě", items: orders.filter((o) => o.status === "accepted").reverse() },
-    { key: "done", title: "Dnes vyřízené", items: orders.filter((o) => o.status === "completed" || o.status === "cancelled") },
+    { key: "new", title: "Nové", items: orders.filter((o) => o.status === "new").reverse() },
+    { key: "today", title: "Dnes přijaté", items: orders.filter((o) => o.status !== "new") },
   ];
-  const todayRevenue = orders.filter((o) => o.status === "completed").reduce((s, o) => s + o.total, 0);
+  const accepted = orders.filter(isAccepted);
+  const todayRevenue = accepted.reduce((s, o) => s + o.total, 0);
 
   return (
     <div className="space-y-6">
@@ -142,22 +142,24 @@ export function OrdersBoard(props: {
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {columns.map((col) => (
-          <section key={col.key} className="space-y-3">
+          <section key={col.key} className={`min-w-0 ${col.key === "new" ? "space-y-3" : "space-y-1.5"}`}>
             <h2 className="flex items-baseline justify-between text-sm font-semibold text-muted uppercase">
               {col.title} <span className="text-fg">{col.items.length}</span>
             </h2>
             {col.items.length === 0 && (
-              <p className="rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">Nic tu není</p>
+              <p className="rounded-xl border border-dashed border-line p-4 text-center text-sm text-muted">Nic tu není</p>
             )}
             {col.items.map((order) => (
-              <OrderCard key={order.id} order={order} defaultEta={props.defaultEta} onChange={refresh} />
+              <OrderCard key={order.id} order={order} onChange={refresh} />
             ))}
           </section>
         ))}
       </div>
-      <p className="text-sm text-muted">Dnes vyřízeno za {formatPrice(todayRevenue)}.</p>
+      <p className="text-sm text-muted">
+        Dnes přijato {accepted.length} objednávek za {formatPrice(todayRevenue)}.
+      </p>
     </div>
   );
 }

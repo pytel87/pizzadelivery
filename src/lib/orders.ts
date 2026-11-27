@@ -31,13 +31,13 @@ export const orderInputSchema = z
       .trim()
       .transform((v) => v.replace(/[\s-]/g, ""))
       .pipe(z.string().regex(/^(\+\d{3})?\d{9}$/, "Zadejte platné telefonní číslo.")),
+    // Required: the confirmation and any cancellation reach the customer by e-mail.
     email: z
       .string()
       .trim()
+      .min(1, "Vyplňte e-mail, pošleme na něj potvrzení objednávky.")
       .max(120)
-      .optional()
-      .transform((v) => v || undefined)
-      .pipe(z.email("Zadejte platný e-mail.").optional()),
+      .pipe(z.email("Zadejte platný e-mail.")),
     street: z.string().trim().max(160).optional(),
     area: z.string().trim().max(80).optional(),
     note: z.string().trim().max(500).optional(),
@@ -173,7 +173,7 @@ export async function placeOrder(raw: unknown): Promise<PlaceOrderResult> {
           method: input.method,
           customerName: input.name,
           phone: input.phone,
-          email: input.email ?? null,
+          email: input.email,
           street: input.method === "delivery" ? input.street! : null,
           area: input.method === "delivery" ? input.area! : null,
           note: input.note || null,

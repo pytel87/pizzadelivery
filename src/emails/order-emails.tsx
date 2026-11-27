@@ -82,7 +82,7 @@ function Layout({ preview, business, children }: { preview: string; business: Em
   );
 }
 
-function Items({ order }: { order: EmailOrder }) {
+function Items({ order, totalLabel = "Celkem k úhradě" }: { order: EmailOrder; totalLabel?: string }) {
   const cell: CSSProperties = { fontSize: 15, padding: "6px 0", color: colors.ink };
   return (
     <Section>
@@ -106,7 +106,7 @@ function Items({ order }: { order: EmailOrder }) {
         </Row>
       )}
       <Row>
-        <Column style={{ fontSize: 18, fontWeight: 800, color: colors.ink, paddingTop: 4 }}>Celkem k úhradě</Column>
+        <Column style={{ fontSize: 18, fontWeight: 800, color: colors.ink, paddingTop: 4 }}>{totalLabel}</Column>
         <Column style={{ fontSize: 18, fontWeight: 800, color: colors.ink, textAlign: "right", paddingTop: 4 }}>
           {price(order.total)}
         </Column>
@@ -124,10 +124,10 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Note({ text }: { text: string }) {
+function Note({ text, label = "POZNÁMKA" }: { text: string; label?: string }) {
   return (
     <Section style={{ backgroundColor: colors.note, borderRadius: 8, padding: "10px 14px", margin: "12px 0" }}>
-      <Text style={{ margin: 0, fontSize: 12, color: colors.muted, fontWeight: 700 }}>POZNÁMKA</Text>
+      <Text style={{ margin: 0, fontSize: 12, color: colors.muted, fontWeight: 700 }}>{label}</Text>
       <Text style={{ margin: 0, fontSize: 15, color: colors.ink, whiteSpace: "pre-wrap" }}>{text}</Text>
     </Section>
   );
@@ -142,6 +142,13 @@ const button: CSSProperties = {
   fontSize: 15,
   textDecoration: "none",
 };
+
+// "Doručíme na 18:30." / "Obvykle doručujeme do 60 minut."
+export function expectedTime(o: EmailOrder, etaMinutes: number) {
+  const delivery = o.method === "delivery";
+  if (o.requestedTime) return `${delivery ? "Doručíme" : "Připravíme"} na ${o.requestedTime}.`;
+  return delivery ? `Obvykle doručujeme do ${etaMinutes} minut.` : `Obvykle bývá připraveno do ${etaMinutes} minut.`;
+}
 
 const when = (o: EmailOrder) => (o.requestedTime ? `Na ${o.requestedTime}` : "Co nejdříve");
 const fullAddress = (o: EmailOrder) => [o.street, o.area].filter(Boolean).join(", ");
@@ -196,25 +203,27 @@ export function OrderConfirmationEmail({
   order,
   business,
   statusUrl,
+  etaMinutes,
 }: {
   order: EmailOrder;
   business: EmailBusiness;
   statusUrl: string;
+  etaMinutes: number;
 }) {
   const delivery = order.method === "delivery";
   return (
-    <Layout business={business} preview={`Objednávka #${order.id} · ${price(order.total)} · čeká na potvrzení kuchyní`}>
+    <Layout business={business} preview={`Objednávka #${order.id} · ${price(order.total)} · ${expectedTime(order, etaMinutes)}`}>
       <Text style={{ fontSize: 26, fontWeight: 800, color: colors.ink, margin: "20px 0 8px" }}>
         Děkujeme za objednávku!
       </Text>
       <Text style={{ fontSize: 15, color: colors.ink, lineHeight: "22px", margin: "0 0 16px" }}>
-        Dobrý den, vaši objednávku <strong>#{order.id}</strong> jsme dostali. Jakmile ji
-        kuchyně potvrdí, uvidíte na stránce objednávky přibližný čas {delivery ? "doručení" : "vyzvednutí"}.
+        Dobrý den, vaši objednávku <strong>#{order.id}</strong> jsme přijali. {expectedTime(order, etaMinutes)} Kdyby ji
+        nebylo možné vyřídit, dáme vám vědět e-mailem.
       </Text>
 
       <Section style={{ textAlign: "center", margin: "8px 0 20px" }}>
         <Button href={statusUrl} style={button}>
-          Sledovat objednávku
+          Zobrazit objednávku
         </Button>
       </Section>
 
@@ -242,12 +251,12 @@ export function OrderConfirmationEmail({
 
 // --- Plain-text versions (shown by clients that do not render HTML) ----------
 
-function itemsText(order: EmailOrder) {
+function itemsText(order: EmailOrder, totalLabel = "CELKEM K ÚHRADĚ") {
   const lines = order.items.map(
     (i) => `${i.quantity}× ${i.name}${i.variant ? ` (${i.variant})` : ""} – ${price(i.price * i.quantity)}`,
   );
   if (order.deliveryFee > 0) lines.push(`Doprava – ${price(order.deliveryFee)}`);
-  lines.push("", `CELKEM K ÚHRADĚ: ${price(order.total)}`);
+  lines.push("", `${totalLabel}: ${price(order.total)}`);
   return lines.join("\n");
 }
 
@@ -271,13 +280,14 @@ export function newOrderText(order: EmailOrder, adminUrl: string) {
     .join("\n");
 }
 
-export function confirmationText(order: EmailOrder, business: EmailBusiness, statusUrl: string) {
+export function confirmationText(order: EmailOrder, business: EmailBusiness, statusUrl: string, etaMinutes: number) {
   const delivery = order.method === "delivery";
   return [
     "Děkujeme za objednávku!",
     "",
-    `Vaši objednávku #${order.id} jsme dostali. Jakmile ji kuchyně potvrdí, uvidíte na stránce objednávky přibližný čas ${delivery ? "doručení" : "vyzvednutí"}:`,
-    statusUrl,
+    `Vaši objednávku #${order.id} jsme přijali. ${expectedTime(order, etaMinutes)} Kdyby ji nebylo možné vyřídit, dáme vám vědět e-mailem.`,
+    "",
+    `Objednávka online: ${statusUrl}`,
     "",
     `${delivery ? "Doručíme na" : "Vyzvednutí"}: ${delivery ? fullAddress(order) : business.address}`,
     `Čas: ${when(order)}`,
@@ -286,6 +296,66 @@ export function confirmationText(order: EmailOrder, business: EmailBusiness, sta
     itemsText(order),
     "",
     `Platíte až při převzetí. Změna nebo zrušení: ${business.phone}`,
+    "",
+    `${business.name}, ${business.address}`,
+  ]
+    .filter((l) => l !== null)
+    .join("\n");
+}
+
+// --- Customer: order declined by the restaurant -------------------------------
+
+// "declined": never accepted; "cancelled": accepted first, then cancelled (e.g. the customer called).
+export const declineCopy = (orderId: number, cancelled: boolean) =>
+  cancelled
+    ? { title: `Objednávka #${orderId} byla zrušena`, text: "Dobrý den, vaše objednávka byla zrušena.", list: "ZRUŠENÁ OBJEDNÁVKA" }
+    : {
+        title: `Objednávku #${orderId} nemůžeme přijmout`,
+        text: "Dobrý den, je nám líto, ale vaši objednávku tentokrát nemůžeme přijmout.",
+        list: "ODMÍTNUTÁ OBJEDNÁVKA",
+      };
+
+export function OrderDeclinedEmail({
+  order,
+  business,
+  reason,
+  cancelled = false,
+}: {
+  order: EmailOrder;
+  business: EmailBusiness;
+  reason: string | null;
+  cancelled?: boolean;
+}) {
+  const copy = declineCopy(order.id, cancelled);
+  return (
+    <Layout business={business} preview={copy.title}>
+      <Text style={{ fontSize: 26, fontWeight: 800, color: colors.ink, margin: "20px 0 8px" }}>{copy.title}</Text>
+      <Text style={{ fontSize: 15, color: colors.ink, lineHeight: "22px", margin: "0 0 16px" }}>{copy.text}</Text>
+      {reason && <Note text={reason} label="DŮVOD" />}
+      <Text style={{ fontSize: 13, color: colors.muted, fontWeight: 700, margin: "20px 0 4px" }}>{copy.list}</Text>
+      <Items order={order} totalLabel="Celkem" />
+      <Text style={{ fontSize: 14, color: colors.ink, lineHeight: "21px", margin: "20px 0 0" }}>
+        Nic jste neplatili, není tedy potřeba nic vracet. Pokud máte dotaz nebo chcete objednat jinak, zavolejte nám na{" "}
+        <Link href={`tel:${business.phone.replace(/[^\d+]/g, "")}`} style={{ color: colors.accent }}>
+          {business.phone}
+        </Link>
+        .
+      </Text>
+    </Layout>
+  );
+}
+
+export function declinedText(order: EmailOrder, business: EmailBusiness, reason: string | null, cancelled = false) {
+  const copy = declineCopy(order.id, cancelled);
+  return [
+    copy.title,
+    "",
+    copy.text,
+    reason ? `\nDůvod: ${reason}` : null,
+    "",
+    itemsText(order, "CELKEM"),
+    "",
+    `Nic jste neplatili, není tedy potřeba nic vracet. Dotazy: ${business.phone}`,
     "",
     `${business.name}, ${business.address}`,
   ]

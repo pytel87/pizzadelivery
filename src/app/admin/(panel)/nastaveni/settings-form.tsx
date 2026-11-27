@@ -33,8 +33,9 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
           <span className="mt-1 block text-xs text-muted">Oddělte čárkou. Každá nová objednávka přijde na všechny adresy.</span>
         </label>
         <label className="block max-w-48">
-          <span className="label">Výchozí doba přípravy (min)</span>
+          <span className="label">Obvyklá doba doručení (min)</span>
           <input name="defaultEtaMinutes" type="number" min={5} max={240} className="input" defaultValue={settings.defaultEtaMinutes} />
+          <span className="mt-1 block text-xs text-muted">Zákazník uvidí „Obvykle doručujeme do … minut“.</span>
         </label>
       </section>
 

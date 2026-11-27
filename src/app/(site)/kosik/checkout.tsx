@@ -209,8 +209,9 @@ export function Checkout(props: Props) {
                 </Field>
               </>
             )}
-            <Field label="E-mail (pošleme potvrzení objednávky)" error={fieldErrors.email}>
-              <input className="input" type="email" autoComplete="email" value={customer.email} onChange={(e) => update("email", e.target.value)} />
+            <Field label="E-mail" error={fieldErrors.email}>
+              <input className="input" type="email" autoComplete="email" inputMode="email" value={customer.email} onChange={(e) => update("email", e.target.value)} required />
+              <span className="mt-1 block text-xs text-muted">Pošleme vám potvrzení objednávky.</span>
             </Field>
             <Field label={method === "delivery" ? "Čas doručení" : "Čas vyzvednutí"} error={fieldErrors.time}>
               <select className="input" value={canOrder ? selectedTime : ""} onChange={(e) => setTime(e.target.value)} disabled={!canOrder}>
