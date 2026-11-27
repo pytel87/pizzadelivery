@@ -85,7 +85,7 @@ After changing `src/db/schema.ts`: run `pnpm db:generate`, commit the new file i
    - `ADMIN_PASSWORD`: a long password for the staff.
    - `SESSION_SECRET`: the output of `openssl rand -base64 32`.
    - `NEXT_PUBLIC_SITE_URL`: `https://pizzadelivery.cz` (used for links in e-mails).
-   - `RESEND_API_KEY` (a send-only key is enough) and `EMAIL_FROM`, e.g. `Delivery Pizza <objednavky@pizzadelivery.cz>`.
+   - `RESEND_API_KEY` (a send-only key is enough) and `EMAIL_FROM`, e.g. `Delivery Pizza & Grill Rakovník <objednavky@pizzadelivery.cz>`.
      The domain has to be verified in Resend (DNS records). Until then Resend only delivers to the Resend account's own
      address.
 4. Deploy, then add the domain `pizzadelivery.cz` under Settings → Domains and update DNS at the registrar.

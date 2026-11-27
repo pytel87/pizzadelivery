@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Delivery Pizza & Grill Rakovník – rozvoz pizzy a burgerů",
-    template: "%s | Delivery Pizza Rakovník",
+    template: "%s | Delivery Pizza & Grill Rakovník",
   },
   description:
     "Pizza, burgery, zapékané noky a grilovaná jídla s rozvozem po Rakovníku a okolí. Objednejte online.",

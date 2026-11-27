@@ -31,7 +31,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       )}
       <header className="sticky top-0 z-30 bg-white">
         <div className="mx-auto flex h-18 max-w-6xl items-center gap-3 px-4 sm:h-20 sm:gap-4">
-          <Link href="/" className="flex shrink-0 items-center" aria-label="Delivery Pizza & Grill – úvod">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="Delivery Pizza & Grill Rakovník – úvod">
             <Image
               src="/logo.png"
               alt="Delivery Pizza & Grill Rakovník"

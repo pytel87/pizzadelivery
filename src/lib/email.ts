@@ -17,7 +17,7 @@ import { SITE_URL } from "./site-url";
 
 // The sender must be on a domain verified in Resend. Without one, Resend's
 // test sender only delivers to the address the Resend account belongs to.
-const FROM = process.env.EMAIL_FROM ?? "Delivery Pizza <onboarding@resend.dev>";
+const FROM = process.env.EMAIL_FROM ?? "Delivery Pizza & Grill Rakovník <onboarding@resend.dev>";
 
 
 // Sends the kitchen notification and the customer confirmation. Never throws:
