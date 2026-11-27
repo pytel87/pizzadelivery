@@ -46,7 +46,20 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         </div>
         <Text name="announcement" label="Oznámení nahoře na webu (nechte prázdné = skryto)" value={settings.announcement} placeholder="např. Tento týden rozvoz do 22:00!" />
         <Text name="deliveryInfo" label="Text o rozvozu" value={settings.deliveryInfo} />
-        <Text name="restaurantHours" label="Otevírací doba restaurace (text)" value={settings.restaurantHours} />
+        <label className="block">
+          <span className="label">Úvodní text na stránce Restaurace</span>
+          <textarea name="restaurantIntro" className="input min-h-16" defaultValue={settings.restaurantIntro} />
+        </label>
+        <label className="block">
+          <span className="label">Otevírací doba restaurace</span>
+          <textarea
+            name="restaurantHours"
+            className="input min-h-24"
+            defaultValue={settings.restaurantHours}
+            placeholder={"Po–Pá 15:00–22:00\nSo–Ne 11:00–22:00\nZavírací doba je orientační."}
+          />
+          <span className="mt-1 block text-xs text-muted">Každý řádek se na webu zobrazí na samostatném řádku.</span>
+        </label>
       </section>
 
       <section className="space-y-4 rounded-2xl border border-line bg-surface p-5">

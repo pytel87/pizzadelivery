@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CategoryBar } from "@/components/menu-ui";
 import { groupAreas } from "@/lib/areas";
 import { formatDayRange, formatPrice, telHref } from "@/lib/format";
@@ -47,7 +48,10 @@ export default async function ContactPage() {
             </ul>
             {lastOrder && <p className="mt-2 text-sm text-muted">Poslední objednávka {lastOrder}.</p>}
             <p className="mt-5 mb-1 text-sm font-extrabold uppercase">Restaurace</p>
-            <p>{settings.restaurantHours}</p>
+            <p className="whitespace-pre-line">{settings.restaurantHours}</p>
+            <Link href="/restaurace" className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">
+              Restaurace a jídelní lístek →
+            </Link>
           </section>
 
           <p className="text-sm text-muted">Provozovatel: {settings.operator}</p>

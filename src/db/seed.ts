@@ -100,6 +100,18 @@ async function main() {
     allowOverwrite: true,
   });
 
+  // The printed fold-out menu, sliced into its six panels.
+  const menuCard: string[] = [];
+  for (let i = 1; i <= 6; i++) {
+    const page = await put(`jidelni-listek/strana-${i}.png`, await readFile(path.join(process.cwd(), `seed/images/jidelni-listek-${i}.png`)), {
+      access: "public",
+      contentType: "image/png",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
+    menuCard.push(page.url);
+  }
+
   await db.transaction(async (tx) => {
     if (reset) {
       await tx.execute(sql`truncate product_variants, products, categories, opening_hours, special_days, delivery_areas, settings restart identity cascade`);
@@ -148,7 +160,7 @@ async function main() {
       AREAS.flatMap(([minOrder, names]) => names.map((name) => ({ name, minOrder, fee: 0, sortOrder: sortOrder++ }))),
     );
 
-    await tx.insert(schema.settings).values({ key: "site", value: { heroImageUrl: hero.url } });
+    await tx.insert(schema.settings).values({ key: "site", value: { heroImageUrl: hero.url, menuImages: menuCard } });
 
   });
 

@@ -7,7 +7,7 @@ import { ParallaxPhoto } from "@/components/parallax-photo";
 import { getSiteData, type MenuProduct } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Menu a objednávka",
+  title: "Objednat online",
   description: "Pizza, burgery, zapékané noky, hlavní jídla a pití. Objednejte online s rozvozem po Rakovníku.",
 };
 
@@ -21,7 +21,7 @@ export default async function MenuPage() {
     <>
       <ParallaxPhoto src={settings.heroImageUrl || null} variant="band" className="h-44 sm:h-56">
         <div className="mx-auto flex h-full max-w-6xl flex-col justify-end gap-3 px-4 pb-6">
-          <h1 className="display text-6xl leading-none sm:text-7xl">Menu</h1>
+          <h1 className="display text-6xl leading-none sm:text-7xl">Objednat</h1>
           <OpenStatus
             onPhoto
             className="w-fit"

@@ -51,6 +51,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep the page behind an open dialog (dish detail) from scrolling or bouncing. */
+html:has(dialog[open]),
+html[data-nav-open] {
+  overflow: hidden;
+}
+
 /* Category anchors land below the sticky header + category bar. */
 [data-anchor] {
   scroll-margin-top: 9.5rem;

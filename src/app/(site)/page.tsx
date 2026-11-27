@@ -115,7 +115,10 @@ export default async function HomePage() {
             </div>
           )}
           <p className="mt-6 mb-1 text-sm font-extrabold uppercase">Restaurace</p>
-          <p>{settings.restaurantHours}</p>
+          <p className="whitespace-pre-line">{settings.restaurantHours}</p>
+          <Link href="/restaurace" className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">
+            Jídelní lístek restaurace →
+          </Link>
         </div>
 
         <div>

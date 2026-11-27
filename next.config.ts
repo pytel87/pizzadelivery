@@ -24,9 +24,7 @@ const nextConfig: NextConfig = {
   // Keep links from the old WordPress site (Google, Facebook, bookmarks) working.
   async redirects() {
     return [
-      { source: "/jidelni-listek", destination: "/objednej-si", permanent: true },
       { source: "/produkt/:slug*", destination: "/objednej-si", permanent: true },
-      { source: "/restaurace", destination: "/kontakt", permanent: true },
       { source: "/checkout", destination: "/kosik", permanent: true },
       { source: "/pokladna", destination: "/kosik", permanent: true },
       { source: "/zasady-cookies-eu", destination: "/obchodni-podminky", permanent: true },

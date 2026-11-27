@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/admin/historie", label: "Historie" },
   { href: "/admin/produkty", label: "Jídla" },
   { href: "/admin/kategorie", label: "Kategorie" },
+  { href: "/admin/jidelni-listek", label: "Jídelní lístek" },
   { href: "/admin/oteviraci-doba", label: "Otevírací doba" },
   { href: "/admin/rozvoz", label: "Rozvoz" },
   { href: "/admin/nastaveni", label: "Nastavení" },

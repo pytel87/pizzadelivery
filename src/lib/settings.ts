@@ -14,6 +14,8 @@ export const siteSettingsSchema = z.object({
   facebookUrl: z.string().default("https://www.facebook.com/Delivery-pizza-106389488111080"),
   instagramUrl: z.string().default(""),
   restaurantHours: z.string().default("Po–Ne 15:00–22:00 (zavírací doba je orientační)"),
+  // Welcome text at the top of /restaurace.
+  restaurantIntro: z.string().default("Rádi vás přivítáme v naší restauraci s herním místem v přízemí."),
   // Master switch: when false the shop shows `pauseMessage` and refuses orders.
   orderingEnabled: z.boolean().default(true),
   pauseMessage: z.string().default(""),
@@ -25,6 +27,8 @@ export const siteSettingsSchema = z.object({
     .string()
     .default("Po Rakovníku vozíme zdarma. Do okolních obcí zdarma při minimální ceně objednávky."),
   defaultEtaMinutes: z.number().int().default(60),
+  // Images of the printed restaurant menu shown on /restaurace (Vercel Blob URLs, in order).
+  menuImages: z.array(z.string()).default([]),
   // Big photo at the top of the home page (Vercel Blob URL).
   heroImageUrl: z.string().default(""),
   // Comma or newline separated; every new order is e-mailed here.

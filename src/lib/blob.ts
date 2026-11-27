@@ -1,10 +1,11 @@
 import "server-only";
 import { del, put } from "@vercel/blob";
 
+// Vercel Functions accept request bodies up to 4.5 MB.
 const MAX_BYTES = 4 * 1024 * 1024;
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
-export async function uploadImage(file: File, folder: "products" | "site") {
+export async function uploadImage(file: File, folder: "products" | "site" | "jidelni-listek") {
   const ext = TYPES[file.type];
   if (!ext) throw new Error("Nahrajte obrázek ve formátu JPG, PNG nebo WebP.");
   if (file.size > MAX_BYTES) throw new Error("Obrázek je příliš velký (max 4 MB).");

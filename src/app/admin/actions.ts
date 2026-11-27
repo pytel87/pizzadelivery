@@ -419,6 +419,47 @@ export async function saveSettings(_: ActionState, formData: FormData): Promise<
   return { ok: true, message: "Nastavení uloženo" };
 }
 
+// --- Printed menu (jídelní lístek) -------------------------------------------
+
+export async function addMenuImage(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  try {
+    const file = formData.get("image");
+    if (!(file instanceof File) || file.size === 0) throw new Error("Vyberte obrázek.");
+    const url = await uploadImage(file, "jidelni-listek");
+    const current = await readSettings();
+    await writeSettings({ ...current, menuImages: [...current.menuImages, url] });
+  } catch (err) {
+    return fail(err);
+  }
+  return { ok: true, message: "Obrázek přidán" };
+}
+
+export async function removeMenuImage(url: string) {
+  await requireAdmin();
+  const current = await readSettings();
+  await writeSettings({ ...current, menuImages: current.menuImages.filter((u) => u !== url) });
+  await deleteImage(url);
+}
+
+export async function removeAllMenuImages() {
+  await requireAdmin();
+  const current = await readSettings();
+  await writeSettings({ ...current, menuImages: [] });
+  await Promise.all(current.menuImages.map((url) => deleteImage(url)));
+}
+
+export async function moveMenuImage(url: string, direction: -1 | 1) {
+  await requireAdmin();
+  const current = await readSettings();
+  const list = [...current.menuImages];
+  const from = list.indexOf(url);
+  const to = from + direction;
+  if (from < 0 || to < 0 || to >= list.length) return;
+  [list[from], list[to]] = [list[to], list[from]];
+  await writeSettings({ ...current, menuImages: list });
+}
+
 export async function setOrderingEnabled(enabled: boolean, pauseMessage?: string) {
   await requireAdmin();
   const current = await readSettings();

@@ -40,9 +40,12 @@ export function ProductDialog({
       // Click on the backdrop (outside the panel) closes the dialog.
       onClick={(e) => e.target === ref.current && ref.current?.close()}
       aria-labelledby={`dialog-title-${product.id}`}
-      className="m-auto max-h-[92dvh] w-[min(34rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-white p-0 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      // Focus the dialog itself on open, not the close button (avoids a focus ring on touch devices).
+      autoFocus
+      tabIndex={-1}
+      className="m-auto max-h-[92dvh] overscroll-none outline-none w-[min(34rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-white p-0 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
-      <div className="max-h-[92dvh] overflow-y-auto">
+      <div className="max-h-[92dvh] overflow-y-auto overscroll-none outline-none">
         <div className="relative aspect-square max-h-[45dvh] w-full bg-black">
           {product.imageUrl ? (
             <Image src={product.imageUrl} alt={product.name} fill sizes="(min-width: 640px) 34rem, 100vw" className="object-contain" />
@@ -52,7 +55,7 @@ export function ProductDialog({
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className="absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-white/90 text-xl text-fg shadow hover:bg-white"
+            className="absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-white/90 text-xl text-fg shadow outline-none hover:bg-white focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Zavřít"
           >
             ×

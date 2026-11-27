@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment, Suspense } from "react";
 import { CartButton, MobileCartBar } from "@/components/cart-button";
 import { MenuStripe } from "@/components/menu-ui";
+import { MobileNav, MobileNavPlaceholder } from "@/components/mobile-nav";
 import { formatDayRange, telHref } from "@/lib/format";
 import { groupWeeklyHours } from "@/lib/hours";
 import { getSiteData } from "@/lib/site-data";
@@ -30,16 +31,24 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             />
           </Link>
           <nav className="ml-auto flex items-center gap-1 text-sm font-semibold sm:gap-2">
-            <Link href="/objednej-si" className="rounded-full px-3 py-2 uppercase hover:bg-surface">
-              Menu
+            {/* Phones get these links from the ☰ panel (MobileNav); there is no room next to the logo. */}
+            <Link href="/objednej-si" className="hidden rounded-full px-3 py-2 uppercase hover:bg-surface sm:block">
+              Objednat
+            </Link>
+            <Link href="/restaurace" className="hidden rounded-full px-3 py-2 uppercase hover:bg-surface lg:block">
+              Restaurace
             </Link>
             <Link href="/kontakt" className="hidden rounded-full px-3 py-2 uppercase hover:bg-surface sm:block">
               Kontakt
             </Link>
-            <a href={telHref(settings.phone)} className="hidden rounded-full px-3 py-2 hover:bg-surface md:block">
+            <a href={telHref(settings.phone)} className="hidden rounded-full px-3 py-2 hover:bg-surface lg:block">
               {settings.phone}
             </a>
             <CartButton />
+            {/* MobileNav reads the URL, which must sit behind Suspense for prerendering. */}
+            <Suspense fallback={<MobileNavPlaceholder />}>
+              <MobileNav phone={settings.phone} phoneHref={telHref(settings.phone)} />
+            </Suspense>
           </nav>
         </div>
         <MenuStripe />
@@ -74,13 +83,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               ))}
             </dl>
             <FooterHeading className="mt-6">Restaurace</FooterHeading>
-            <p className="text-muted">{settings.restaurantHours}</p>
+            <p className="whitespace-pre-line text-muted">{settings.restaurantHours}</p>
           </div>
 
           <div>
             <FooterHeading>Informace</FooterHeading>
             <ul className="space-y-1.5 text-muted">
-              <li><Link href="/objednej-si" className="hover:text-fg">Menu a objednávka</Link></li>
+              <li><Link href="/objednej-si" className="hover:text-fg">Objednat online</Link></li>
+              <li><Link href="/restaurace" className="hover:text-fg">Restaurace a jídelní lístek</Link></li>
               <li><Link href="/kontakt" className="hover:text-fg">Kontakt a rozvoz</Link></li>
               <li><Link href="/seznam-alergenu" className="hover:text-fg">Seznam alergenů</Link></li>
               <li><Link href="/obchodni-podminky" className="hover:text-fg">Obchodní podmínky</Link></li>
