@@ -28,7 +28,7 @@ export function OrderActions({
   }
 
   return (
-    <div className={`flex gap-3 text-xs ${pending ? "opacity-50" : ""}`}>
+    <div className={`flex gap-3 text-sm ${pending ? "opacity-50" : ""}`}>
       {canCancel && (
         <button
           type="button"

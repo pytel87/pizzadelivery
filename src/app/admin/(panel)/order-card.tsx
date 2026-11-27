@@ -54,7 +54,7 @@ export function OrderCard({ order, onChange }: { order: DashboardOrder; onChange
   return (
     <details className={`group rounded-xl border bg-surface ${declined ? "border-line opacity-60" : "border-ok/40"}`}>
       <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
-        <span className="display w-10 shrink-0 text-lg leading-none">#{order.id}</span>
+        <span className="w-10 shrink-0 font-semibold tabular-nums">#{order.id}</span>
         <span className="hidden w-11 shrink-0 text-muted tabular-nums sm:inline">{formatTime(new Date(order.createdAt))}</span>
         <span className="min-w-0 flex-1 truncate">
           <span className="font-semibold">{order.customerName}</span>
@@ -63,18 +63,16 @@ export function OrderCard({ order, onChange }: { order: DashboardOrder; onChange
         {/* Fixed-width status and price columns keep every row aligned. */}
         {/* Phones get a one-character status so the name keeps its room. */}
         <span
-          className={`w-4 shrink-0 text-center font-bold sm:hidden ${declined ? "text-accent" : "text-ok"}`}
+          className={`w-4 shrink-0 text-center sm:hidden ${declined ? "text-accent" : "text-ok"}`}
           title={declined ? (order.acceptedAt ? "Zrušeno" : "Odmítnuto") : "Přijato"}
         >
           {declined ? "✕" : "✓"}
         </span>
         <span className="hidden w-24 shrink-0 justify-end sm:flex">
           {declined ? (
-            <span className="rounded bg-accent/10 px-1.5 py-0.5 text-xs font-bold text-accent uppercase">
-              {order.acceptedAt ? "Zrušeno" : "Odmítnuto"}
-            </span>
+            <span className="text-accent">{order.acceptedAt ? "Zrušeno" : "Odmítnuto"}</span>
           ) : (
-            <span className="text-xs text-ok tabular-nums">✓ {order.acceptedAt ? formatTime(new Date(order.acceptedAt)) : ""}</span>
+            <span className="text-ok tabular-nums">✓ {order.acceptedAt ? formatTime(new Date(order.acceptedAt)) : ""}</span>
           )}
         </span>
         <span className="w-20 shrink-0 text-right font-semibold tabular-nums">{formatPrice(order.total)}</span>
@@ -82,10 +80,10 @@ export function OrderCard({ order, onChange }: { order: DashboardOrder; onChange
           ›
         </span>
       </summary>
-      <div className="border-t border-line px-3 pt-2 pb-3">
+      <div className="border-t border-line px-3 pt-2 pb-3 text-sm">
         {/* Number, time, name and total are already in the row above. */}
         <OrderDetails order={order} compact />
-        {declined && order.cancelReason && <p className="mt-2 text-sm text-muted">Důvod: {order.cancelReason}</p>}
+        {declined && order.cancelReason && <p className="mt-2 text-muted">Důvod: {order.cancelReason}</p>}
         <div className="mt-3 border-t border-line pt-2">
           <OrderActions id={order.id} status={order.status} onDone={onChange} />
         </div>
@@ -94,51 +92,56 @@ export function OrderCard({ order, onChange }: { order: DashboardOrder; onChange
   );
 }
 
+// Typography: one size (text-sm), semibold only for number, name and total,
+// grey for secondary details; colour is reserved for status.
+const methodLabel = (o: DashboardOrder) => (o.method === "delivery" ? "Rozvoz" : "Osobní odběr");
+
+function When({ order }: { order: DashboardOrder }) {
+  // A pre-ordered time matters to the kitchen, so it is the one emphasised detail.
+  return order.requestedTime ? <span className="font-semibold">na {order.requestedTime}</span> : <>co nejdříve</>;
+}
+
 function OrderHeader({ order }: { order: DashboardOrder }) {
   return (
-    <header className="flex items-baseline gap-2">
-      <span className="display text-2xl leading-none">#{order.id}</span>
-      <span className="text-sm text-muted tabular-nums">{formatTime(new Date(order.createdAt))}</span>
-      <span className={`text-xs font-bold ${order.method === "delivery" ? "text-accent" : "text-ok"}`}>
-        {order.method === "delivery" ? "ROZVOZ" : "ODBĚR"}
+    <header className="flex items-baseline gap-2 text-sm">
+      <span className="font-semibold tabular-nums">#{order.id}</span>
+      <span className="text-muted tabular-nums">{formatTime(new Date(order.createdAt))}</span>
+      <span className="min-w-0 flex-1 truncate">
+        {methodLabel(order)} · <When order={order} />
       </span>
-      <span className="text-xs font-semibold">{order.requestedTime ? `NA ${order.requestedTime}` : "co nejdříve"}</span>
-      <span className="ml-auto font-bold tabular-nums">{formatPrice(order.total)}</span>
+      <span className="font-semibold tabular-nums">{formatPrice(order.total)}</span>
     </header>
   );
 }
 
 function OrderDetails({ order, compact = false }: { order: DashboardOrder; compact?: boolean }) {
   return (
-    <>
-      <div className={`text-sm leading-snug ${compact ? "" : "mt-2"}`}>
+    <div className="text-sm leading-relaxed">
+      <div className={compact ? "" : "mt-2"}>
         <p>
           {compact ? (
-            <span className="text-xs font-semibold">
-              <span className={order.method === "delivery" ? "text-accent" : "text-ok"}>
-                {order.method === "delivery" ? "ROZVOZ" : "ODBĚR"}
-              </span>{" "}
-              {order.requestedTime ? `NA ${order.requestedTime}` : "co nejdříve"}
-            </span>
+            <>
+              {methodLabel(order)} · <When order={order} />
+            </>
           ) : (
             <span className="font-semibold">{order.customerName}</span>
           )}
           {" · "}
-          <a href={telHref(order.phone)} className="text-accent underline">
+          <a href={telHref(order.phone)} className="underline decoration-line underline-offset-2 hover:decoration-fg">
             {order.phone}
           </a>
         </p>
         {order.method === "delivery" && (
           <p>
-            {order.street}, <strong>{order.area}</strong>
+            {order.street}, {order.area}
           </p>
         )}
-        {order.email && <p className="text-xs text-muted">{order.email}</p>}
+        {order.email && <p className="text-muted">{order.email}</p>}
       </div>
-      <ul className="mt-2 border-t border-line pt-2 text-sm leading-snug">
+      <ul className="mt-2 border-t border-line pt-2">
         {order.items.map((item) => (
           <li key={item.id} className="flex gap-2">
-            <span className="w-7 shrink-0 font-bold tabular-nums">{item.quantity}×</span>
+            <span className="w-7 shrink-0 text-muted tabular-nums">{item.quantity}×</span>
             <span className="min-w-0 flex-1">
               {item.name}
               {item.variant && <span className="text-muted"> · {item.variant}</span>}
@@ -147,7 +150,7 @@ function OrderDetails({ order, compact = false }: { order: DashboardOrder; compa
           </li>
         ))}
       </ul>
-      {order.note && <p className="mt-2 rounded-md bg-warn/10 px-2 py-1 text-sm text-warn">📝 {order.note}</p>}
-    </>
+      {order.note && <p className="mt-2 rounded-md bg-warn/10 px-2 py-1">Poznámka: {order.note}</p>}
+    </div>
   );
 }
