@@ -63,9 +63,9 @@ function Layout({ preview, business, children }: { preview: string; business: Em
       <Preview>{preview}</Preview>
       <Body style={{ backgroundColor: colors.paper, fontFamily: "Helvetica, Arial, sans-serif", margin: 0, padding: "24px 0" }}>
         <Container style={{ maxWidth: 560, backgroundColor: "#ffffff", borderRadius: 12, overflow: "hidden", border: `1px solid ${colors.line}` }}>
-          <Section style={{ padding: "22px 28px" }}>
+          <Section style={{ backgroundColor: colors.ink, padding: "22px 28px" }}>
             <Text
-              style={{ margin: 0, color: colors.ink, fontSize: 20, fontWeight: 800, letterSpacing: 1, textTransform: "uppercase" }}
+              style={{ margin: 0, color: "#ffffff", fontSize: 20, fontWeight: 800, letterSpacing: 1, textTransform: "uppercase" }}
             >
               {business.name}
             </Text>
