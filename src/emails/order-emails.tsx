@@ -68,12 +68,9 @@ function Layout({ preview, business, children }: { preview: string; business: Em
           </Section>
           <Section style={{ padding: "8px 28px 24px" }}>{children}</Section>
           <Section style={{ backgroundColor: colors.paper, padding: "16px 28px", borderTop: `1px solid ${colors.line}` }}>
+            {/* The phone number is in the e-mail body where it is relevant, not repeated here. */}
             <Text style={{ margin: 0, fontSize: 12, color: colors.muted, lineHeight: "18px" }}>
               {business.name} · {business.address}
-              <br />
-              <Link href={`tel:${business.phone.replace(/[^\d+]/g, "")}`} style={{ color: colors.muted }}>
-                {business.phone}
-              </Link>
             </Text>
           </Section>
         </Container>
