@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, Suspense } from "react";
@@ -7,6 +8,16 @@ import { MobileNav, MobileNavPlaceholder } from "@/components/mobile-nav";
 import { formatDayRange, telHref } from "@/lib/format";
 import { groupWeeklyHours } from "@/lib/hours";
 import { getSiteData } from "@/lib/site-data";
+
+// Link previews (Facebook, WhatsApp, Google) use the hero photo.
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getSiteData();
+  const images = settings.heroImageUrl ? [{ url: settings.heroImageUrl, alt: settings.businessName }] : undefined;
+  return {
+    openGraph: { locale: "cs_CZ", type: "website", siteName: settings.businessName, images },
+    twitter: { card: "summary_large_image", images },
+  };
+}
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { settings, hours } = await getSiteData();

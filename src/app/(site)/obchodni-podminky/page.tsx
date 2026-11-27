@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSiteData } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Obchodní podmínky" };
+export const metadata: Metadata = { title: "Obchodní podmínky", alternates: { canonical: "/obchodni-podminky" } };
 
 // NOTE: simplified terms for an order-only (pay on delivery) shop.
 // The operator should have them reviewed before launch.

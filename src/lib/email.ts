@@ -13,16 +13,12 @@ import {
 } from "@/emails/order-emails";
 import { formatDateTime } from "./format";
 import { parseSettings, parseEmailList, SETTINGS_KEY } from "./settings";
+import { SITE_URL } from "./site-url";
 
 // The sender must be on a domain verified in Resend. Without one, Resend's
 // test sender only delivers to the address the Resend account belongs to.
 const FROM = process.env.EMAIL_FROM ?? "Delivery Pizza <onboarding@resend.dev>";
 
-function siteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return "http://localhost:3000";
-}
 
 // Sends the kitchen notification and the customer confirmation. Never throws:
 // an email problem must not affect the order, which is already saved.
@@ -63,7 +59,7 @@ export async function sendNewOrderEmails(orderId: number) {
     const staff = parseEmailList(site.notifyEmails);
 
     if (staff.length) {
-      const adminUrl = `${siteUrl()}/admin`;
+      const adminUrl = `${SITE_URL}/admin`;
       jobs.push(
         send(resend, `order-${order.publicId}-staff`, {
           from: FROM,
@@ -77,7 +73,7 @@ export async function sendNewOrderEmails(orderId: number) {
     }
 
     if (order.email) {
-      const statusUrl = `${siteUrl()}/objednavka/${order.publicId}`;
+      const statusUrl = `${SITE_URL}/objednavka/${order.publicId}`;
       jobs.push(
         send(resend, `order-${order.publicId}-customer`, {
           from: FROM,

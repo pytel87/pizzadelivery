@@ -6,7 +6,12 @@ import { formatDayRange, formatPrice, telHref } from "@/lib/format";
 import { groupWeeklyHours } from "@/lib/hours";
 import { getSiteData } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Kontakt a rozvoz" };
+export const metadata: Metadata = {
+  title: "Kontakt a rozvoz",
+  description:
+    "Adresa, telefon a otevírací doba Delivery Pizza & Grill v Rakovníku. Seznam obcí, kam vozíme, a minimální objednávky.",
+  alternates: { canonical: "/kontakt" },
+};
 
 export default async function ContactPage() {
   const { settings, hours, areas } = await getSiteData();

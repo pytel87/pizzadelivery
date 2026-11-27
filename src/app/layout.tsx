@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Oswald } from "next/font/google";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
@@ -7,7 +8,7 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" 
 const oswald = Oswald({ subsets: ["latin", "latin-ext"], variable: "--font-oswald" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://pizzadelivery.cz"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Delivery Pizza & Grill Rakovník – rozvoz pizzy a burgerů",
     template: "%s | Delivery Pizza Rakovník",

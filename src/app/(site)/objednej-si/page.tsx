@@ -7,8 +7,10 @@ import { ParallaxPhoto } from "@/components/parallax-photo";
 import { getSiteData, type MenuProduct } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Objednat online",
-  description: "Pizza, burgery, zapékané noky, hlavní jídla a pití. Objednejte online s rozvozem po Rakovníku.",
+  title: "Objednat online – pizza, burgery a noky s rozvozem",
+  description:
+    "Pizza 23 i 34 cm, burgery, zapékané noky, hlavní jídla a pití. Objednejte online s rozvozem po Rakovníku a okolí nebo s osobním odběrem.",
+  alternates: { canonical: "/objednej-si" },
 };
 
 // Short category notes fit inside the bar like "Průměr 23/34 cm" on the printed menu.

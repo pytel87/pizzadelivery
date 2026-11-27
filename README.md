@@ -89,8 +89,8 @@ After changing `src/db/schema.ts`: run `pnpm db:generate`, commit the new file i
      The domain has to be verified in Resend (DNS records). Until then Resend only delivers to the Resend account's own
      address.
 4. Deploy, then add the domain `pizzadelivery.cz` under Settings → Domains and update DNS at the registrar.
-   Old WordPress URLs (`/produkt/*`, `/checkout`, …) redirect to their new equivalents
-   (`/restaurace` exists again as the restaurant page with the printed menu)
+   Old WordPress dish and category URLs (`/produkt/*`, `/kategorie-produktu/*`) redirect to the order page
+   (see `next.config.ts`); other old URLs return 404 and drop out of Google.
    (see `next.config.ts`).
 
 Migrations are not run during the build. Run `pnpm db:migrate` against the production database after a schema change,

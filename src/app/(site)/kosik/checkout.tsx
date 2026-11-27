@@ -218,7 +218,7 @@ export function Checkout(props: Props) {
                 {status?.state === "open" && <option value="asap">Co nejdříve</option>}
                 {slots.map((s) => (
                   <option key={s} value={s}>
-                    Na {s}
+                    {s}
                   </option>
                 ))}
               </select>

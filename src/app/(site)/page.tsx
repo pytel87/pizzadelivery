@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryBar } from "@/components/menu-ui";
 import { MenuItem } from "@/components/menu-item";
@@ -7,6 +8,9 @@ import { groupAreas } from "@/lib/areas";
 import { formatDayRange, formatPrice, telHref } from "@/lib/format";
 import { groupWeeklyHours } from "@/lib/hours";
 import { getSiteData } from "@/lib/site-data";
+import { SITE_URL } from "@/lib/site-url";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const { settings, hours, specialDays, menu, areas, featured } = await getSiteData();
@@ -22,8 +26,37 @@ export default async function HomePage() {
   const areaGroups = groupAreas(areas);
   const lastOrder = hours.find((h) => h.isOpen)?.lastOrderAt;
 
+  // Tells search engines this is a restaurant with delivery: address, map pin,
+  // phone, menu and the online order page.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    name: settings.businessName,
+    url: SITE_URL,
+    telephone: settings.phone.replace(/\s/g, ""),
+    ...(settings.email && { email: settings.email }),
+    ...(settings.heroImageUrl && { image: settings.heroImageUrl }),
+    address: { "@type": "PostalAddress", ...parseAddress(settings.address), addressCountry: "CZ" },
+    geo: { "@type": "GeoCoordinates", latitude: settings.mapLat, longitude: settings.mapLng },
+    servesCuisine: ["Pizza", "Burgery", "Česká kuchyně"],
+    priceRange: "Kč",
+    hasMenu: `${SITE_URL}/restaurace`,
+    acceptsReservations: false,
+    ...(settings.facebookUrl && { sameAs: [settings.facebookUrl] }),
+    potentialAction: {
+      "@type": "OrderAction",
+      target: `${SITE_URL}/objednej-si`,
+      deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "http://purl.org/goodrelations/v1#DeliveryModePickUp"],
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Escape "<" so content can never close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <ParallaxPhoto src={settings.heroImageUrl || null} variant="hero" priority className="h-[82svh] min-h-[560px]">
         <div className="mx-auto flex h-full max-w-6xl flex-col justify-center px-4 py-16">
           {/* Scales with the viewport so "Pizza & Grill" never overflows on narrow phones. */}
@@ -171,4 +204,11 @@ function CompactAcuteI() {
       </svg>
     </span>
   );
+}
+
+// "Vysoká 92, 269 01 Rakovník" -> street / postcode / town for structured data.
+function parseAddress(address: string) {
+  const match = address.match(/^(.*?),\s*(\d{3}\s?\d{2})\s+(.+)$/);
+  if (!match) return { streetAddress: address };
+  return { streetAddress: match[1].trim(), postalCode: match[2], addressLocality: match[3].trim() };
 }

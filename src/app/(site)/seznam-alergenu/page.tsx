@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { ALLERGENS } from "@/lib/format";
 import { getSiteData } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "Seznam alergenů" };
+export const metadata: Metadata = {
+  title: "Seznam alergenů",
+  description: "Alergeny ve všech jídlech Delivery Pizza & Grill Rakovník: pizza, burgery, noky, omáčky a další.",
+  alternates: { canonical: "/seznam-alergenu" },
+};
 
 export default async function AllergensPage() {
   const { menu } = await getSiteData();

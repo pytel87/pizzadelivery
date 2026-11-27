@@ -21,15 +21,13 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
-  // Keep links from the old WordPress site (Google, Facebook, bookmarks) working.
+  // Old WordPress dish and category URLs still appear in Google results;
+  // send those visitors to the order page until the index catches up.
   async redirects() {
     return [
       { source: "/produkt/:slug*", destination: "/objednej-si", permanent: true },
-      { source: "/checkout", destination: "/kosik", permanent: true },
-      { source: "/pokladna", destination: "/kosik", permanent: true },
-      { source: "/zasady-cookies-eu", destination: "/obchodni-podminky", permanent: true },
-      { source: "/wp-admin/:path*", destination: "/admin", permanent: false },
-      { source: "/wp-login.php", destination: "/admin", permanent: false },
+      { source: "/kategorie-produktu/pizza", destination: "/objednej-si#pizzy", permanent: true },
+      { source: "/kategorie-produktu/:slug", destination: "/objednej-si#:slug", permanent: true },
     ];
   },
 };
