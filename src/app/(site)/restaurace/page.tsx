@@ -17,10 +17,9 @@ export default async function RestaurantPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <h1 className="display pt-10 pb-4 text-6xl sm:text-7xl">Restaurace</h1>
-
-      <div className="grid gap-x-12 gap-y-6 md:grid-cols-[3fr_2fr]">
+      <div className="grid items-start gap-x-12 gap-y-6 pt-10 md:grid-cols-[3fr_2fr]">
         <div className="space-y-3 text-lg text-fg/85">
+          <h1 className="display pb-1 text-6xl text-fg sm:text-7xl">Restaurace</h1>
           {settings.restaurantIntro && <p className="whitespace-pre-line">{settings.restaurantIntro}</p>}
           <p className="text-base text-fg/70">
             Chcete jídlo domů? Rozvoz a osobní odběr objednáte v sekci{" "}
