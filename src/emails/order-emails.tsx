@@ -38,6 +38,9 @@ export type EmailBusiness = {
   address: string;
 };
 
+// The four colours of the printed menu, as on the website under the header.
+const stripe = ["#bd1620", "#f8b133", "#00963f", "#0087c9"];
+
 const colors = {
   ink: "#0e0d0c",
   accent: "#bd1620",
@@ -60,12 +63,20 @@ function Layout({ preview, business, children }: { preview: string; business: Em
       <Preview>{preview}</Preview>
       <Body style={{ backgroundColor: colors.paper, fontFamily: "Helvetica, Arial, sans-serif", margin: 0, padding: "24px 0" }}>
         <Container style={{ maxWidth: 560, backgroundColor: "#ffffff", borderRadius: 12, overflow: "hidden", border: `1px solid ${colors.line}` }}>
-          <Section style={{ backgroundColor: colors.ink, padding: "20px 28px" }}>
-            <Text style={{ margin: 0, color: colors.accent, fontSize: 12, letterSpacing: 3, fontWeight: 700 }}>DELIVERY</Text>
-            <Text style={{ margin: 0, color: "#ffffff", fontSize: 22, letterSpacing: 1, fontWeight: 800 }}>
-              PIZZA &amp; GRILL RAKOVNÍK
+          <Section style={{ padding: "22px 28px" }}>
+            <Text
+              style={{ margin: 0, color: colors.ink, fontSize: 20, fontWeight: 800, letterSpacing: 1, textTransform: "uppercase" }}
+            >
+              {business.name}
             </Text>
           </Section>
+          <Row>
+            {stripe.map((color) => (
+              <Column key={color} style={{ backgroundColor: color, height: 5, fontSize: 0, lineHeight: "5px" }}>
+                &nbsp;
+              </Column>
+            ))}
+          </Row>
           <Section style={{ padding: "8px 28px 24px" }}>{children}</Section>
           <Section style={{ backgroundColor: colors.paper, padding: "16px 28px", borderTop: `1px solid ${colors.line}` }}>
             {/* The phone number is in the e-mail body where it is relevant, not repeated here. */}
