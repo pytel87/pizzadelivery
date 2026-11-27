@@ -28,15 +28,16 @@ menu, opening hours and delivery areas in `/admin`.
   - flood protection: max 3 orders per phone number in 5 minutes, plus a honeypot field and a minimum fill time.
 - **E-mails** (`src/lib/email.ts`, templates in `src/emails/`) go out after the order is saved, without delaying the
   customer's response (`after()`). A failed e-mail never fails the order; the error is only logged. Staff alerts go to
-  every address in Nastavení → "E-maily pro upozornění" and use the customer as reply-to. The customer confirmation is
-  sent only when the customer gives an e-mail (optional at checkout) and links to the live status page.
+  every address in Nastavení → "E-maily pro upozornění" and use the customer as reply-to. E-mail is required at
+  checkout; the customer gets a confirmation (linking to the order page) and, if it happens, a decline or cancellation
+  e-mail with the reason.
 - **Opening-hours logic** is in `src/lib/hours.ts`. It is pure code used by both the browser (status badge, time
   slots) and the server (validation). All times are Europe/Prague.
-- **Order status page** `/objednavka/<id>` refreshes itself. The customer sees "přijato, doručíme cca v 19:45" once the
-  kitchen accepts the order.
-- **Admin dashboard** `/admin` polls for new orders every 8 s and plays a sound for each one. Staff can accept an order
-  with an ETA, decline it, mark it done, or pause ordering with one switch. It is meant to stay open on a tablet in the
-  kitchen; the session lasts 30 days.
+- **Order page** `/objednavka/<id>` is a thank-you page with the usual delivery time. The customer does not wait
+  for confirmation; the confirmation e-mail links back to it, and a declined or cancelled order shows the reason.
+- **Admin dashboard** `/admin` polls for new orders every 8 s and shows them in "Nové" (the browser tab shows the
+  count). Flow: new → accepted (one tap) or declined (the reason is e-mailed to the customer). Accepted orders can
+  still be cancelled (customer e-mailed) and any order deleted. The owner also gets an e-mail for each new order.
 
 ## Design
 
@@ -50,8 +51,8 @@ JavaScript, it is off for users who prefer reduced motion, and older browsers sh
 
 | Section | What it controls |
 | --- | --- |
-| Objednávky | Live orders: accept with ETA, decline with a reason, complete. The pause switch for web orders is here. |
-| Historie | Orders by day, with the day's total. |
+| Objednávky | New orders to accept or decline, today's handled orders, the pause switch for web orders. |
+| Historie | Orders for any period (today, this/last week, this/last month, custom), totals and a per-day breakdown. |
 | Jídla | Products, prices and variants (23/34 cm, samostatně/v menu…), photos, allergens and spiciness. "Skladem" marks an item sold out; "Zobrazeno" hides it. |
 | Kategorie | Menu sections, their order and bar colour (the palette of the printed menu). "Týdenní jídla" is an ordinary category. |
 | Otevírací doba | Weekly hours, last-order time, and exceptions (holidays, vacations, shorter days). |
@@ -102,5 +103,5 @@ before deploying the code that needs it.
 - [ ] Check the allergen numbers per dish. They were copied from the old allergen page, which grouped dishes coarsely.
 - [ ] Verify `pizzadelivery.cz` in Resend, set `EMAIL_FROM`, and fill in the staff e-mails in Nastavení.
 - [ ] Set a strong `ADMIN_PASSWORD` in Vercel (the local one is for development only).
-- [ ] On the kitchen tablet, open `/admin`, log in and tap "Zapnout zvuk".
+- [ ] On the kitchen tablet or the owner's phone, open `/admin` and log in (the session lasts 30 days).
 - [ ] Optional: add a Vercel Firewall rate-limit rule for `POST /kosik` and `/admin/login`.

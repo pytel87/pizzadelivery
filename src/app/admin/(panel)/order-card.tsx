@@ -20,10 +20,11 @@ export function OrderCard({ order, onChange }: { order: DashboardOrder; onChange
 
   if (order.status === "new") {
     return (
-      <article className={`rounded-xl border-2 border-warn bg-warn/5 p-3 ${pending ? "opacity-50" : ""}`}>
+      <article className={`flex flex-col rounded-xl border-2 border-warn bg-warn/5 p-3 ${pending ? "opacity-50" : ""}`}>
         <OrderHeader order={order} />
         <OrderDetails order={order} />
-        <div className="mt-3 flex gap-2">
+        {/* mt-auto keeps the buttons at the bottom when cards side by side differ in height. */}
+        <div className="mt-auto flex gap-2 pt-3">
           <button
             className="btn flex-1 bg-ok py-2.5 text-white hover:brightness-110"
             disabled={pending}
