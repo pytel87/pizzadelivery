@@ -119,7 +119,7 @@ export function Checkout(props: Props) {
       <div className="rounded-2xl border border-line bg-surface p-10 text-center">
         <p className="text-lg">Košík je zatím prázdný.</p>
         <Link href="/objednej-si" className="btn-primary mt-6">
-          Vybrat z menu
+          Vybrat jídlo
         </Link>
       </div>
     );

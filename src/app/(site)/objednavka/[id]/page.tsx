@@ -110,7 +110,7 @@ async function OrderDetails({ params }: Pick<PageProps<"/objednavka/[id]">, "par
       </div>
       <p className="text-center">
         <Link href="/objednej-si" className="text-sm font-semibold text-accent hover:underline">
-          Zpět na menu
+          Objednat další jídlo
         </Link>
       </p>
     </div>

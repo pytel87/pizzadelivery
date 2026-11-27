@@ -81,7 +81,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-8 text-center">
             <Link href="/objednej-si" className="btn-primary px-8 py-3 uppercase">
-              Celé menu
+              Kompletní nabídka
             </Link>
           </div>
         </section>
